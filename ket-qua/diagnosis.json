@@ -1,0 +1,84 @@
+{
+  "group": "36",
+  "lots": {
+    "lo1": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "QC seed36: 12 mẫu hợp lệ;7 chinh,0 nang. QC12 mẫu có E6 5/12, E1 pp447 và E2. E6 cũng có ở lô khác nhưng Cyclist chỉ3 mẫu (3 E6); chưa đủ phân biệt lỗi riêng lô với lỗi chung model. Hold do bằng chứng phân xử chưa khép lại; không còn thiếu hạn ngạch QC.",
+      "verdict": "Hold",
+      "root_cause": "quy trình",
+      "opened": 4,
+      "final_file": ""
+    },
+    "lo2": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Cyclist",
+      "fix": {},
+      "evidence": "QC seed36: 9 mẫu hợp lệ;2 chinh,0 nang. L-SIZE trên30 Cyclist: median h1,47595m thấp hơn peer15,81%; QC mới có1 Cyclist OK. Không đủ bác bỏ cảnh báo; Pedestrian s05f28:p12 mới chốt E8, lớp vật còn chưa rõ. Hold do bằng chứng phân xử chưa khép lại; không còn thiếu hạn ngạch QC.",
+      "verdict": "Hold",
+      "root_cause": "quy trình",
+      "opened": 8,
+      "final_file": ""
+    },
+    "lo3": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "QC seed36: 10 mẫu hợp lệ;5 chinh,0 nang. E6 Car5/10 lặp trong QC dù script không có L-*. Các lô khác cũng có E6 nhưng chưa đủ xác nhận lỗi chung tương đương; chưa có căn cứ chốt Release hay lỗi riêng lô rõ hơn để Rework. Hold do bằng chứng phân xử chưa khép lại; không còn thiếu hạn ngạch QC.",
+      "verdict": "Hold",
+      "root_cause": "quy trình",
+      "opened": 4,
+      "final_file": ""
+    },
+    "lo4": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {
+        "scale_l": 1.1408271653765747,
+        "scale_w": 1.1684720446746955,
+        "scale_h": 1.1738089631897026,
+        "keep_base": true,
+        "manual_box": "s02f06:p12 pp726"
+      },
+      "evidence": "QC seed36: 10 mẫu hợp lệ;3 chinh,0 nang. Phép nới Car đã được xác nhận và hết L-SIZE, nhưng QC còn E6 Car3/8; pp950 chỉ xác nhận E8, lớp vật chưa rõ. Giữ Hold vì phần phân xử còn mơ hồ, không phải vì bản gốc từng lỗi kích thước. Hold do bằng chứng phân xử chưa khép lại; không còn thiếu hạn ngạch QC.",
+      "verdict": "Hold",
+      "root_cause": "quy trình",
+      "opened": 8,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "QC seed36: 8 mẫu hợp lệ;5 chinh,0 nang. QC8 mẫu có E6 5/8; theo lớp là Cyclist3/4 và Pedestrian2/2. pp37 chỉ chốt E8, chưa nhận dạng vật; chưa đủ tách lỗi chung model và lỗi riêng lô. Hold do bằng chứng phân xử chưa khép lại; không còn thiếu hạn ngạch QC.",
+      "verdict": "Hold",
+      "root_cause": "quy trình",
+      "opened": 4,
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "Cyclist",
+      "fix": {
+        "Car_dz": -0.43863033518791206,
+        "Cyclist_single": "s01f43:p23 pp99 dz=-0.438630",
+        "drop": [
+          "s02f34 pp468",
+          "s03f57 pp221"
+        ]
+      },
+      "evidence": "QC seed36: 11 mẫu hợp lệ;8 chinh,0 nang. L-Z Cyclist còn:54 phép đo nền/57 box, median lệch0,553m và cao hơn peer0,437m. QC có Cyclist E2 và E6, Car còn E1/E2/E4; nhưng nhiều box Cyclist trùm nền/cây nên chưa xác nhận toàn lớp lệch z cùng nguyên nhân. Cần phân xử trước khi chốt Rework hoặc Release. Hold do bằng chứng phân xử chưa khép lại; không còn thiếu hạn ngạch QC.",
+      "verdict": "Hold",
+      "root_cause": "quy trình",
+      "opened": 16,
+      "final_file": "lo6_fixed.json"
+    }
+  }
+}

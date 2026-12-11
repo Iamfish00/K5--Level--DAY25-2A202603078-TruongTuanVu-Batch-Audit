@@ -2,7 +2,7 @@
 
 ## 1. Tóm tắt
 
-lo4 có Car bị nhỏ (E3, mức chinh): hai mẫu camera/LiDAR xác nhận, nhóm nới 135 Car và sửa tay riêng pp726. lo6 có Car bị nâng đáy (E2) và Cyclist nhận nhầm trụ/cột (E6), đều ghi mức chinh trong nhật ký; đã hạ 128 Car, hạ riêng một Cyclist có vật thật và bỏ hai hộp ma. P5 đồng ý giữ pp726/pp31 của lo4; P2 đồng ý giữ pp81/pp336 của lo6. Tổng cờ của script giảm từ 516 xuống 406, nhưng còn L-SIZE của Cyclist lo2 và L-Z của Cyclist lo6 chưa đủ bằng chứng để sửa cả lớp. Đây là kết quả T4 và phân tích T5, chưa phải quyết định nghiệm thu hay kết quả QC T6.
+lo4 có Car bị nhỏ (E3, mức chinh): hai mẫu camera/LiDAR xác nhận, nhóm nới 135 Car và sửa tay riêng pp726. lo6 có Car bị nâng đáy (E2) và Cyclist nhận nhầm trụ/cột (E6), đều ghi mức chinh trong nhật ký; đã hạ 128 Car, hạ riêng một Cyclist có vật thật và bỏ hai hộp ma. P5 đồng ý giữ pp726/pp31 của lo4; P2 đồng ý giữ pp81/pp336 của lo6. Tổng cờ của script giảm từ 516 xuống 406, nhưng còn L-SIZE của Cyclist lo2 và L-Z của Cyclist lo6 chưa đủ bằng chứng để sửa cả lớp. Các số đo dưới đây chủ yếu mô tả T4–T5. Cập nhật T6: đã có 60 mẫu QC hợp lệ, nhóm giữ Hold cả 6 lô; xem mục 6 và decision.md. Chưa có kết quả phản biện T7–T8.
 
 ## 2. Lỗi theo class × khoảng cách × batch
 
@@ -77,7 +77,7 @@ Các nguyên nhân model ở đây là chẩn đoán từ đầu ra và phép s�
 | Qua hai cổng QC tự động | Cờ theo checks.py: 347→174→138; trên354 box tương ứng khoảng9,8→4,9→3,9 cờ/10 box. Đây là ba mốc máy, không phải điểm cải thiện của người. | Cờ theo batch_checks.py: 516→406 trên phạm vi1060→1058 box. Không so trực tiếp tỷ lệ hai ngày vì khác luật, thành phần lớp và mẫu số. |
 | Điểm yếu của phép đo đáy | Theo bảng2PP trong script_report.md, số mã E2 còn127→72→69 sau hai cổng; nền dốc/vỉa hè và ca một phương pháp cần đối chiếu thêm. | lo6 Car có camera/LiDAR và hai mẫu xác minh khác nên giữ phép hạ; Cyclist có cây/nền và che khuất nên chưa áp cùng dz cho cả lớp. |
 | Đánh giá script | Cặp máy r0→gate1: recall306/347=0,882; precision cận dưới306/514=0,595. Cặp gate1→gate2: recall154/175=0,880; precision cận dưới154/297=0,519. | Day25 chưa có bộ chuẩn đầy đủ để tính precision/recall. Không lấy số cờ giảm làm precision hoặc coi các cờ chưa mở đều đúng. |
-| Phần chưa khép lại | session.md ghi chưa có snapshot người và chữ ký T7; qc5-frames còn cụm nghi E5 chờ camera. decision.md có Rework trên bộ đo hiện có, không thay kết luận nghiệm thu bộ nhãn do người sửa. | T4 đã chốt phạm vi sửa và xác nhận P5/P2 trên bốn Car; lo2/Cyclist lo6 còn thiếu bằng chứng, chưa có QC T6. |
+| Phần chưa khép lại | session.md ghi chưa có snapshot người và chữ ký T7; qc5-frames còn cụm nghi E5 chờ camera. decision.md có Rework trên bộ đo hiện có, không thay kết luận nghiệm thu bộ nhãn do người sửa. | T4 đã chốt phạm vi sửa và xác nhận P5/P2 trên bốn Car. T6 đủ 60 mẫu QC; lo2/Cyclist lo6 và một số vật còn mơ hồ nên nhóm giữ Hold, chưa có kết quả phản biện. |
 
 Bài học giữ lại từ Day24: phép đo tâm và đáy hữu ích để chọn mẫu, nhưng cụm điểm không đầy đủ và nền địa phương có thể làm sai kết luận. Day25 bổ sung đối chiếu cùng lớp giữa các lô để tìm tín hiệu riêng lô; khi thấy vật thật mới sửa và giữ nguyên các ca còn mơ hồ. Không dùng cờ pre-label hoặc số đo máy để xếp hạng năng lực người kiểm.
 
@@ -89,6 +89,24 @@ Nguồn Day24 tại đúng phiên bản: [script_report.md](https://github.com/I
 - Cyclist lo2: s01f44:p25 ở 43,16m và s01f05:p3 ở 22,40m chưa đủ rõ biên vật; chưa xác nhận lỗi kích thước toàn lớp, giữ nhãn gốc.
 - Cyclist lo6: các ca trong audit còn mơ hồ giữ nguyên; hai hộp ma đã bỏ và một box đã hạ không đại diện cho 57 box còn lại. Chưa xác minh L-Z toàn lớp.
 - Truck/Bus lo2 chỉ có 8/2 box trong phạm vi, Pedestrian từng lô dưới20; không đủ điều kiện suy lỗi riêng lô theo luật hiện tại. Các box trên50m không nằm trong bảng đánh giá này.
-- Chưa quét toàn cảnh để đo E5 (vật thiếu box), chưa có QC T6 hoặc nhãn chuẩn để tính precision/recall và ra Release/Hold/Rework.
+- Chưa quét toàn cảnh để đo E5 (vật thiếu box), chưa có bộ nhãn chuẩn đầy đủ để tính precision/recall. QC T6 đã hoàn thành hạn ngạch; quyết định hiện có là Hold cho cả 6 lô do bằng chứng phân xử chưa khép lại.
 
 Bằng chứng: [báo cáo trước sửa](batch_report.json), [sau sửa](batch_report_sau_sua.json), [nhật ký kiểm](audit_log.csv), [nhật ký sửa](fix_log.csv), [phân bổ và thay đổi kế hoạch](audit_plan.md). Không đưa ảnh camera, LiDAR hay ảnh CVAT vào hồ sơ public.
+
+## 6. Cập nhật sau QC T6
+
+Đã kiểm lại 60 dòng hợp lệ trên đúng tệp cuối, seed `random.seed("36")`, mỗi lô ít nhất 8 mẫu: lo1=12, lo2=9, lo3=10, lo4=10, lo5=8, lo6=11. Tất cả dòng QC ghi reviewer=P4; không quy các lượt này cho người khác theo bảng phân công. Tổng kết: 8 OK, 30 chinh, 22 nhe, 0 nang.
+
+| Mã ghi trong mẫu QC | Số mẫu | Diễn giải |
+| --- | ---: | --- |
+| E6 | 22 | Box ma trong mẫu đã chấm; chưa tự quy thành lỗi riêng toàn lô |
+| E3 | 14 | Sai kích thước, mức lỗi theo từng dòng QC |
+| E8 | 9 | Sai thuộc tính che khuất, có ca lớp vật còn chưa rõ |
+| E2 | 3 | Sai độ cao đáy |
+| E1 | 2 | Ngược hướng, chưa kết luận L-YAW cả lớp |
+| E4 | 2 | Sai class trong mẫu |
+| OK | 8 | Không ghi lỗi trong lượt QC này |
+
+Mỗi dòng QC ghi một mã, không phải danh sách đầy đủ mọi thuộc tính sai của box. Không dùng tỷ lệ trong mẫu chọn để công bố tỷ lệ lỗi của toàn bộ dữ liệu. Phiếu TK-05 đến TK-07 bổ sung các vấn đề quan sát ở QC. Các mẫu chưa rõ định danh vật vẫn được mô tả đúng giới hạn trong decision.md.
+
+Giữ phán quyết hiện có trong diagnosis.json: Hold cả 6 lô, root_cause=quy trình cho phần kiểm định/phân xử chưa đủ. Quyết định sau phản biện chưa có; chưa tạo verdict_revised.json. Không sửa nhãn hoặc đổi mẫu QC khi cập nhật báo cáo này.

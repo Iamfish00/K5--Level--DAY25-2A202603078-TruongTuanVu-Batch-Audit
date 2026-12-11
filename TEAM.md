@@ -6,7 +6,7 @@
 - Thành viên: Võ Nguyễn Thành Phát (MHV: 2A202603195), Phạm Trọng Hiện (MHV: 2A202603218), Đặng Minh Huy (MHV: 2A202603162), Hà Thanh Tùng (MHV: 2A202603036), Trương Tuấn Vũ (MHV: 2A202603078).
 
 Mỗi người dùng một mã vai P1–P5 trong mọi nhật ký. Phân công dưới đây là trách nhiệm cần thực hiện, không phải xác nhận đã hoàn thành. T4 có 3 vòng; mỗi lô được đọc báo cáo, mở kiểm/sửa và xác minh bởi ba người khác nhau.
-
+   
 ## Thành viên
 
 | MSSV | Họ và tên | Mã vai | Phần việc |

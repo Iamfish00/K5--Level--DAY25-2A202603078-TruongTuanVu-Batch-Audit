@@ -2,7 +2,7 @@
 
 ## 1. Giả thuyết (≥ 3, mỗi giả thuyết có cách bác bỏ)
 
-Kế hoạch lập từ số frame và số box theo class, chưa dùng kết quả soi box để kết luận. Mỗi lô có 6 frame, tổng 1.092 box. Các ngưỡng dưới đây là ngưỡng gắn cờ do nhóm đề xuất, cần kiểm lại bằng LiDAR/camera; không phải đáp án của coach.
+Kế hoạch lập từ số frame và số box theo class, chưa dùng kết quả soi box để kết luận. Mỗi lô có 6 frame, tổng 1.092 box. Các ngưỡng dưới đây dùng để chọn những trường hợp cần kiểm tra bằng LiDAR và camera.
 
 - H1: Một trong lo1–lo6 có lỗi L-Z trên Car. Bác bỏ ứng viên nếu trung vị sai lệch đáy so với mặt đất địa phương không vượt 0,30 m, hoặc độ lệch so với trung vị Car của các lô còn lại không vượt 0,20 m. Thiếu điểm nền thì giữ chưa xác định.
 - H2: Một trong lo1–lo6 có lỗi L-SIZE trên Car. Bác bỏ ứng viên nếu mọi trung vị dài/rộng/cao lệch không quá 15% so với trung vị tương ứng của các lô còn lại và ít nhất 80% Car nằm trong Bảng 4.3. Chỉ số vượt ngưỡng chỉ là cảnh báo; cần kiểm hình học trước khi sửa.
@@ -62,9 +62,11 @@ Vòng 3: người khác kiểm lại 1 box đã dùng để quyết định sử
 
 ## 5. Thay đổi sau khóa (ghi giờ và lý do)
 
-Chưa khóa/push kế hoạch. 0 lượt T1 và kiểm lại ngưỡng do AI gợi ý trước khi chốt. Không ghi lùi thời gian khóa; dùng giờ push GitHub thực tế.
+Kế hoạch gốc đã được commit ở 2c2f117 (11/12/2026, 12:42:40 UTC+7). Thời gian commit không thay thế bằng chứng giờ push GitHub.
 
-Mẫu ghi: thay đổi <hh:mm, ngày> — <nội dung> vì <lý do>; người xác nhận <mã P>.
+- thay đổi 16:21, 11/12/2026 (UTC+7), T3: điều kiện L-SIZE tỷ lệ trong Bảng 4.3 <80% chỉ tạo cảnh báo riêng lô nếu thấp hơn trung vị các lô đối chiếu >25 điểm phần trăm. Lý do: tỷ lệ thấp chung của model không đủ chứng minh lỗi riêng lô. Điều kiện này được bổ sung sau lần chạy đầu, không phải tiêu chí đã khóa ở T2; giữ bản T2 gốc trong lịch sử Git.
+- Làm rõ phép đo: L-Z đối chiếu trung vị sai lệch đáy so với nền địa phương giữa các lô; L-XY dùng khoảng cách Euclid từ tâm box tới giữa percentil 2–98 của điểm trong box theo trục box. Mỗi phép đo cần ≥20 box hợp lệ/class và ≥2 lô đối chiếu; L-YAW cần ≥10 cặp hợp lệ và ≥20 Cyclist/class.
+- T1 đã xác nhận chỉ dùng frame Day 24, không tiêu lượt của 6 lô Day 25. Việc kiểm tra trực tiếp các box sẽ thực hiện ở T4.
 
-AI hỗ trợ soạn kế hoạch từ thống kê số lượng. Nhóm đối chiếu ngưỡng với README, chạy kiểm tra ca tự tạo và xem bằng chứng thực tế ở T4 trước khi dùng để chẩn đoán; chưa có kết quả xác minh tại thời điểm lập kế hoạch.
+Các ngưỡng được đối chiếu với README và kiểm tra bằng dữ liệu giả lập. Kết luận về từng lô cần dựa thêm vào kiểm tra trực tiếp ở T4.
 

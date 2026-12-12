@@ -40,5 +40,3 @@ Công cụ dùng cùng mã lỗi lặp>30% để gợi ý Rework và Release khi
 - lo6/s05f41/p19 pp282: E4 chinh; điểm bám mặt Bus,22/24 điểm không có bề mặt gần hơn>0,5m trên cam05; nhãn đang là Car.
 
 Kiểm che khuất dùng các điểm lân cận trong3px, chênh sâu>0,5m; không coi tỷ lệ điểm bị che là tỷ lệ diện tích vật. Chốt E8 không thay xác minh lớp hay sự tồn tại của vật sau vùng che. Hình đối chiếu chỉ giữ local.
-
-Hồ sơ T6 đã có đủ qc.csv, decision.md và diagnosis.json với phán quyết Hold có căn cứ. Các ca mơ hồ là lý do của phán quyết này, không ghi thành lỗi đã xác minh. Nếu bổ sung bằng chứng hoặc sửa nhãn để đổi phán quyết, làm đúng quy trình phiên bản/mẫu QC của project. Chưa khóa lock-d25, chưa push và chưa chuyển T7.

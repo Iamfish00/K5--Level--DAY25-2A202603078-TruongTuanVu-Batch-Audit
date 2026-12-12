@@ -26,4 +26,10 @@ lo4 Car hết cảnh báo L-SIZE sau sửa, tỷ lệ trong Bảng 4.3 từ 0% l
 
 ## 4. Tự đánh giá và phản biện
 
-Chưa có lời tự đánh giá của chủ báo cáo hoặc đáp án Coach. Cần tự bổ sung một quyết định đã đổi, bằng chứng trước/sau và điều còn chưa kiểm. Các câu trả lời trên là bản dự thảo theo hồ sơ, chưa phải lời xác nhận cá nhân.
+Qua phần đối chiếu trước và sau sửa, tôi nhận thấy không thể dùng số cờ giảm để kết luận lô đã đạt. Ban đầu tôi nghiêng về Release cả 6 lô sau khi các phép sửa cải thiện chỉ số. Khi tổng hợp QC và đọc lại các cảnh báo còn lại, tôi đổi sang Hold cả 6 lô vì vẫn còn những trường hợp chưa đủ căn cứ phân xử.
+
+Ở lo4, tỷ lệ Car nằm trong Bảng 4.3 tăng từ 0% lên 55,56% sau sửa. Riêng pp726 được chỉnh tay để bao hai bên và đáy tốt hơn; đáy hộp thay đổi từ khoảng -1,585 m xuống -1,739 m. Ở lo6, sai lệch đáy trung vị của Car giảm từ 0,518 m xuống 0,079 m. Những kết quả này là căn cứ giữ các phép sửa đã kiểm, nhưng không chứng minh toàn bộ lô đã hết lỗi.
+
+Phần tôi còn cần làm rõ là cảnh báo L-SIZE của Cyclist lo2, L-Z của Cyclist lo6 và lớp vật trong các mẫu bị che khuất. QC có 60 mẫu, gồm 8 OK, 30 lỗi chính và 22 lỗi nhẹ; đủ số lượng mẫu không có nghĩa là đủ căn cứ Release. Tôi giữ các trường hợp chưa rõ trong hồ sơ để tránh biến cảnh báo thành lỗi đã xác minh.
+
+Bài học của tôi là phải đối chiếu số liệu với camera và LiDAR, ghi rõ phạm vi của từng kết luận và kiểm tra lại sau sửa. Khi phản biện, tôi sẽ dùng kết quả trước/sau và nhật ký làm căn cứ, đồng thời nói rõ phần chưa kiểm. Phần đối chiếu với đáp án Coach và kết quả phản biện thực tế sẽ bổ sung sau khi có kết quả.

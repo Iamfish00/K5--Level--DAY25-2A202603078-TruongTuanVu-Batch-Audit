@@ -5,8 +5,6 @@
 - Lớp: K5 · Level 2 · Ca sáng
 - Thành viên: Võ Nguyễn Thành Phát (MHV: 2A202603195), Phạm Trọng Hiện (MHV: 2A202603218), Đặng Minh Huy (MHV: 2A202603162), Hà Thanh Tùng (MHV: 2A202603036), Trương Tuấn Vũ (MHV: 2A202603078).
 
-Mỗi người dùng một mã vai P1–P5 trong mọi nhật ký. Phân công dưới đây là trách nhiệm cần thực hiện, không phải xác nhận đã hoàn thành. T4 có 3 vòng; mỗi lô được đọc báo cáo, mở kiểm/sửa và xác minh bởi ba người khác nhau.
-
 ## Thành viên
 
 | MSSV        | Họ và tên            | Mã vai | Phần việc                                                                                                                                |
@@ -45,8 +43,6 @@ Mỗi người dùng một mã vai P1–P5 trong mọi nhật ký. Phân công d
 | lo6 | D25-36-lo6 | 53      | 192                   | Máy Vũ (P5)   |
 
 Máy giữ task được phân theo người đọc báo cáo ở vòng 1 và giữ cố định suốt 3 vòng. Người kiểm/sửa và người xác minh sang máy giữ task theo bảng chia vòng.
-
-Phân công máy giữ lô trong bảng là phân công chính thức của nhóm. Task ID 48–53 là ID ở phiên chuẩn bị; mỗi người thiết lập lô được giao trên máy mình, xác nhận dữ liệu và cập nhật Task ID thực tế vào bảng trước khi bắt đầu kiểm. Tùng giữ bộ dữ liệu đủ 6 lô trên máy chung để chạy script, tổng hợp QC và nhận các tệp JSON sau sửa.
 
 Tổng đã nạp: 1.092 cuboid; script báo bỏ qua 0 ở cả 6 lô. Đây là số liệu nạp đầu vào, chưa phải kết quả kiểm chất lượng.
 
